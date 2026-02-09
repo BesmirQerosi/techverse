@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVerse - E ardhmja në duart tuaja</title>
+    <meta name="description" content="TechVerse ofron elektronikë të avancuar dhe produkte 
+        teknologjike nga marka të njohura për entuziastët e teknologjisë.">
+    <meta name="keywords" content="elektronikë, teknologji, produkte, laptop, smartphone, tablet, aksesore">
+    <link rel="stylesheet" href="{% static 'style.css' %}"> 
+    <script src="{% static 'js.js' %}"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo">TECHVERSE</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Kryefaqja</a></li>
+            <li><a href="#produkte">Produktet</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="{% url 'about' %}">Rreth nesh</a></li>
+            <li><a href="{% url 'contact' %}">Kontakto</a></li>
+        </ul>
+
+        <form method="GET" action="#">
+            <div class="wrap">
+                <div class="search">
+                <input type="text" id="search-input" class="searchTerm" placeholder="Kerko..." autocomplete="off" required >
+                <div id="suggestions" style="position: absolute; background: white; 
+                    margin-top: 35px; z-index: 1000; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                    border-radius: 6px; overflow: hidden;"></div>
+                <button type="submit" class="searchButton">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+            </div>
+        </form>
+
+        <script>
+            const searchInput = document.getElementById('search-input');
+            const suggestionsBox = document.getElementById('suggestions');
+            
+            searchInput.addEventListener('keyup', function() {
+                const query = this.value;
+            
+                if (query.length > 1) {
+                    fetch(`/autocomplete/?q=${query}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            suggestionsBox.innerHTML = '';
+            
+                            data.forEach(item => {
+                                const div = document.createElement('div');
+                                div.style.display = 'flex';
+                                div.style.alignItems = 'center';
+                                div.style.cursor = 'pointer';
+                                div.style.padding = '5px';
+                                div.style.borderBottom = '1px solid #eee';
+            
+                                if (item.imazhi_url) {
+                                    const img = document.createElement('img');
+                                    img.src = item.imazhi_url;
+                                    img.style.width = '40px';
+                                    img.style.height = '40px';
+                                    img.style.objectFit = 'cover';
+                                    img.style.marginRight = '10px';
+                                    div.appendChild(img);
+                                }
+            
+                                const name = document.createElement('span');
+                                name.textContent = item.emri;
+                                div.appendChild(name);
+            
+                                div.addEventListener('click', function() {
+                                    window.location.href = `/produkt/${item.id}/`; // Shembull URL-je
+                                });
+            
+                                suggestionsBox.appendChild(div);
+                            });
+            
+                            if (data.length > 0) {
+                                suggestionsBox.style.display = 'block';
+                            } else {
+                                suggestionsBox.style.display = 'none';
+                            }
+                        });
+                } else {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+            
+            document.addEventListener('click', function(event) {
+                if (!searchInput.contains(event.target)) {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+        </script>
+
+
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+
+    <section class="hero-section">
+        <div class="background-container">
+            <h1 class="typewriter" style="font-family: 'Iceland', cursive;">E ARDHMJA NE DUART TUAJA</h1>
+        </div>
+    </section>
+    
+    <br><br><br><br>
+
+    <div class="container" style="display: flex;gap: 20px;flex-wrap: wrap;" id="produkte">
+
+        <div class="cellular-container">
+            <div class="cellular-title">Celularë</div>
+            <div class="cellular-description">
+                Eksploroni një gamë të gjerë të kategorive dhe markave.
+            </div>
+            <a href="#celulare" class="cellular-link">Shiko celularët</a>
+            <br><br><br>
+            <img src="{% static 'img/celulare.png' %}" alt="Celulare">
+        </div>
+
+        <div class="cellular-container">
+            <div class="cellular-title">Laptop</div>
+            <div class="cellular-description">
+                Zgjidhni nga modelet më të reja të laptopëve për punë dhe argëtim.
+            </div>
+            <a href="#laptop" class="cellular-link">Shiko Laptopët</a>
+            <br><br><br>
+            <img src="{% static 'img/laptop.png' %}" alt="Laptop">
+        </div>
+
+        <div class="cellular-container">
+            <div class="cellular-title">Aksesorë</div>
+            <div class="cellular-description">
+                Pajisni pajisjet tuaja me aksesorë të cilësisë së lartë.
+            </div>
+            <a href="#aksesore" class="cellular-link">Shiko Aksesorët</a>
+            <br><br><br>
+            <img src="{% static 'img/aksesore.png' %}" alt="Aksesore">
+        </div>
+
+        <div class="cellular-container">
+            <div class="cellular-title">Tablet</div>
+            <div class="cellular-description">
+                Zgjidhni nga modelet më të reja të tabletëve.    
+            </div>
+            <a href="#tablet" class="cellular-link">Shiko Tabletët</a>
+            <br><br><br>
+            <img src="{% static 'img/tablet.png' %}" alt="Tablet">
+        </div>  
+
+    </div>
+    <br><br><br><br>
+
+
+    <div class="divider" id="celulare">
+        <span>CELULARE</span>
+    </div>
+    <br><br><br>    
+
+    <div class="product-container">
+
+        {% for produkt in celular_kategoria.produktet.all %}
+        <div class="product-card">
+            <img src="{{ produkt.imazhi.url }}" alt="{{ produkt.emri }}">
+             <h2>{{ produkt.emri }}</h2>
+            <p class="old-price"> {{ produkt.cmimi_vjeter }} L</p>
+            <p class="price"> {{ produkt.cmimi_ri }} L</p>
+            <a href="{% url 'produkt_info' produkt.id %}" class="btn btn-primary">Shiko Detajet</a>
+        </div>
+        {% endfor %}
+
+    </div>
+    <br><br>
+
+    <div class="divider" id="laptop">
+        <span>LAPTOPE</span>
+    </div>
+    <br><br><br>
+
+    <div class="product-container">
+
+        {% for produkt in laptop_kategoria.produktet.all %}
+        <div class="product-card">
+            <img src="{{ produkt.imazhi.url }}" alt="{{ produkt.emri }}">
+            <h2>{{ produkt.emri }}</h2>
+            <p class="old-price"> {{ produkt.cmimi_vjeter }} L</p>
+            <p class="price"> {{ produkt.cmimi_ri }} L</p>
+            <a href="{% url 'produkt_info' produkt.id %}" class="btn btn-primary">Shiko Detajet</a>
+        </div>
+        {% endfor %}
+
+    </div>
+    <br><br><br><br>
+
+    <div class="divider" id="aksesore">
+        <span>AKSESORE</span>
+    </div>
+    <br><br><br>
+
+    <div class="product-container">
+        {% for produkt in aksesore_kategoria.produktet.all %}
+        <div class="product-card">
+            <img src="{{ produkt.imazhi.url }}" alt="{{ produkt.emri }}">
+            <h2>{{ produkt.emri }}</h2>
+            <p class="old-price"> {{ produkt.cmimi_vjeter }} L</p>
+            <p class="price"> {{ produkt.cmimi_ri }} L</p>
+            <a href="{% url 'produkt_info' produkt.id %}" class="btn btn-primary">Shiko Detajet</a>
+        </div>
+        {% endfor %}
+
+    </div>
+    <br><br><br><br>
+
+    <div class="divider" id="tablet">
+        <span>TABLET</span>
+    </div>
+    <br><br><br>
+
+    <div class="product-container">
+
+        {% for produkt in tablet_kategoria.produktet.all %}
+        <div class="product-card">
+            <img src="{{ produkt.imazhi.url }}" alt="{{ produkt.emri }}">
+            <h2>{{ produkt.emri }}</h2>
+            <p class="old-price"> {{ produkt.cmimi_vjeter }} L</p>
+            <p class="price"> {{ produkt.cmimi_ri }} L</p>
+            <a href="{% url 'produkt_info' produkt.id %}" class="btn btn-primary">Shiko Detajet</a>
+        </div>
+        {% endfor %}
+ 
+    </div>
+    <br><br><br><br>
+
+    <div class="divider" id="blog">
+        <span>Blogu Yne</span>
+    </div>
+
+    <section class="blog-section">
+        <div class="blog-container">
+            <div class="blog-card">
+                <img src="{% static 'img/chatgpt.jpg' %}" alt="Artikulli 1">
+                <div class="blog-content">
+                    <h3>Risia më e fundit <br>në teknologji</h3>
+                    <p>Bota e informatikës/ Risia në teknologji vjen me aplikacionin e fundit “ChatGPT”</p>
+                    <a href="https://gazetashqiptare.al/2023/03/07/bota-e-informatikes-risia-ne-teknologji-vjen-aplikacionin-e-fundit-chatgpt/" 
+                        class="read-more" target="_blank">Lexo më shumë</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img src="{% static 'img/telefona.jpg' %}" alt="Artikulli 2">
+                <div class="blog-content">
+                    <h3>Si të zgjidhni telefonin <br> perfekt?</h3>
+                    <p>Zbuloni faktorët kryesorë që duhen marrë parasysh para blerjes.</p>
+                    <a href="https://xiaomiui.net/sq/the-ultimate-guide-to-choosing-the-perfect-smartphone-for-you-54678/" 
+                        class="read-more" target="_blank">Lexo më shumë</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img src="{% static 'img/trend.png' %}" alt="Artikulli 3">
+                <div class="blog-content">
+                    <h3>Trendet e pajisjeve smart për 2025</h3>
+                    <p>Ja çfarë pritet të dominojë tregun vitin e ardhshëm.</p>
+                    <a href="https://revokult.com/2025/01/23/trendet-teknologjike-te-vitit-2025-cfare-po-ndodh/" 
+                    class="read-more" target="_blank">Lexo më shumë</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br><br><br>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo" >
+                    
+                    <h2 style="text-align: center;" class="logo">TechVerse</h2>
+                    <p>E ardhmja në duart tuaja.</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#produkte">Produktet</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="{% url 'contact' %}">Kontakti</a></li>
+                        <li><a href="{% url 'about' %}">Rreth nesh</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Na Ndiqni</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href=https://www.instagram.com/ target="_blank"><i class="bi bi-instagram"></i></a>
+                        <a href="https://x.com/" target="_blank"><i class="bi bi-twitter"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h3 style="text-align: left;">Abonohu</h3>
+                    
+                    <form method="POST" action="{% url 'subscribe' %}">
+                        {% csrf_token %}
+                            <input type="email" name="email" placeholder="Shkruani email-in tuaj" required>
+                            <button type="submit">Dërgo</button>
+                    </form>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div style="color: green;">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechVerse. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/123456789" class="whatsapp-float" target="_blank">
+        <img src="{% static 'img/whatsapp-icon.png' %}" alt="WhatsApp">
+    </a>
+
+
+</body>
+</html>

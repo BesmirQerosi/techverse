@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVerse - E ardhmja në duart tuaja</title>
+    <meta name="description" content="TechVerse ofron elektronikë të avancuar dhe produkte 
+        teknologjike nga marka të njohura për entuziastët e teknologjisë.">
+    <meta name="keywords" content="elektronikë, teknologji, produkte, laptop, smartphone, tablet, aksesore">
+    <link rel="stylesheet" href="{% static 'style.css' %}"> 
+    <script src="{% static 'js.js' %}"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo">TECHVERSE</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Kryefaqja</a></li>
+            <li><a href="{% url 'home' %}#produktet"">Produktet</a></li>
+            <li><a href="{% url 'home' %}#blog">Blog</a></li>
+            <li><a href="{% url 'about' %}">Rreth nesh</a></li>
+            <li><a href="{% url 'contact' %}">Kontakto</a></li>
+        </ul>
+
+        <form method="GET" action="#">
+            <div class="wrap">
+                <div class="search">
+                <input type="text" id="search-input" class="searchTerm" placeholder="Kerko..." autocomplete="off" required >
+                <div id="suggestions" style="position: absolute; background: white;  
+                    margin-top: 35px; z-index: 1000; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                    border-radius: 6px; overflow: hidden;"></div>
+                <button type="submit" class="searchButton">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+            </div>
+        </form>
+
+        <script>
+            const searchInput = document.getElementById('search-input');
+            const suggestionsBox = document.getElementById('suggestions');
+            
+            searchInput.addEventListener('keyup', function() {
+                const query = this.value;
+            
+                if (query.length > 1) {
+                    fetch(`/autocomplete/?q=${query}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            suggestionsBox.innerHTML = '';
+            
+                            data.forEach(item => {
+                                const div = document.createElement('div');
+                                div.style.display = 'flex';
+                                div.style.alignItems = 'center';
+                                div.style.cursor = 'pointer';
+                                div.style.padding = '5px';
+                                div.style.borderBottom = '1px solid #eee';
+            
+                                if (item.imazhi_url) {
+                                    const img = document.createElement('img');
+                                    img.src = item.imazhi_url;
+                                    img.style.width = '40px';
+                                    img.style.height = '40px';
+                                    img.style.objectFit = 'cover';
+                                    img.style.marginRight = '10px';
+                                    div.appendChild(img);
+                                }
+            
+                                const name = document.createElement('span');
+                                name.textContent = item.emri;
+                                div.appendChild(name);
+            
+                                div.addEventListener('click', function() {
+                                    window.location.href = `/produkt/${item.id}/`;
+                                });
+            
+                                suggestionsBox.appendChild(div);
+                            });
+            
+                            if (data.length > 0) {
+                                suggestionsBox.style.display = 'block';
+                            } else {
+                                suggestionsBox.style.display = 'none';
+                            }
+                        });
+                } else {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+            
+            document.addEventListener('click', function(event) {
+                if (!searchInput.contains(event.target)) {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+        </script>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+
+    
+    <div class="info">
+        <div class="product-image">
+            <img src="{{ produkt.imazhi.url }}" alt="{{ produkt.emri }}">
+        </div>
+        <div class="product-info">
+            
+            <h2>{{ produkt.kategoria.emri }}</h2>
+            <h1>{{ produkt.emri }}</h1>
+            <p class="description">{{ produkt.pershkrimi }}</p>
+            <p class="old-price">{{ produkt.cmimi_vjeter }} L</p>
+            <p class="new-price">{{ produkt.cmimi_ri }} L</p>
+            
+            <div class="options">
+                <p>Memoria</p>
+                <div class="memory-options">
+                    <button>256 GB</button>            
+                    <button>512 GB</button>
+                    <button>1 TB</button>
+                </div>
+            </div>
+            
+            <div class="options">
+                <p>Cilësia</p>
+                <div class="quality-options">
+                    <button>I RI (në kuti)</button>
+                    <button>VITRINE (preowned)</button>
+                </div>
+            </div>
+            
+            <div class="purchase-options">
+                <a href="https://wa.me/123456789" target="_blank"><button class="buy-whatsapp">Porosit në WhatsApp</button></a>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo" >
+                    
+                    <h2 style="text-align: center;" class="logo">TechVerse</h2>
+                    <p>E ardhmja në duart tuaja.</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="{% url 'home' %}#produktet"">Produktet</a></li>
+                        <li><a href="{% url 'home' %}#blog"">Blog</a></li>
+                        <li><a href="{% url 'contact' %}">Kontakti</a></li>
+                        <li><a href="{% url 'about' %}">Rreth nesh</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Na Ndiqni</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href=https://www.instagram.com/ target="_blank"><i class="bi bi-instagram"></i></a>
+                        <a href="https://x.com/" target="_blank"><i class="bi bi-twitter"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h3 style="text-align: left;">Abonohu</h3>
+
+
+                    <form method="POST" action="{% url 'subscribe' %}">
+                        {% csrf_token %}
+                            <input type="email" name="email" placeholder="Shkruani email-in tuaj" required>
+                            <button type="submit">Dërgo</button>
+                    </form>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div style="color: green;">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechVerse. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/123456789" class="whatsapp-float" target="_blank">
+        <img src="{% static 'img/whatsapp-icon.png' %}" alt="WhatsApp">
+    </a>
+
+
+</body>
+</html>
